@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#111111" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="DH&B Campo" />
+<title>GRUPO DH&B S.A.C. | Requerimientos, EPP, Equipos y Arnés</title>
+<link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+<link id="faviconIcon" rel="icon" type="image/png" href="" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root {
+    --black: #111111;
+    --dark: #1f1f1f;
+    --yellow: #f5b800;
+    --yellow-hover: #d9a300;
+    --yellow-soft: #fff9db;
+    --bg: #f4f4f5;
+    --card: #ffffff;
+    --text: #111111;
+    --muted: #52525b;
+    --border: #d4d4d8;
+    --success: #15803d;
+    --danger: #dc2626;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
+
+  /* Header Corporativo Negro y Amarillo */
+  header {
+    background: var(--black);
+    color: #ffffff;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 4px solid var(--yellow);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.28);
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 1140px; margin: 0 auto; gap: 10px; }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .brand-logo {
+    background: #ffffff;
+    padding: 4px 8px;
+    border-radius: 8px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--yellow);
+  }
+  .brand-logo img { height: 34px; width: auto; object-fit: contain; }
+  .brand h1 { margin: 0; font-size: 1.08rem; letter-spacing: 0.4px; color: var(--yellow); }
+  .brand small { color: #e4e4e7; font-size: 0.74rem; display: block; }
+  .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn-drive {
+    background: var(--yellow); color: var(--black); border: none; padding: 8px 12px;
+    border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .btn-drive:hover { background: var(--yellow-hover); }
+  .btn-install {
+    background: #ffffff; color: var(--black); border: 2px solid var(--yellow); padding: 6px 11px;
+    border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+  }
+
+  /* Container */
+  .container { max-width: 1140px; margin: 16px auto; padding: 0 14px; }
+
+  /* Session Bar */
+  .session-bar {
+    background: var(--card); border-radius: 12px; padding: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07); margin-bottom: 16px;
+    border-left: 6px solid var(--yellow);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .session-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; align-items: end; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  label { font-size: 0.75rem; font-weight: 800; color: var(--black); text-transform: uppercase; }
+  input, select, textarea {
+    padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 8px;
+    font-size: 0.92rem; background: #ffffff; color: var(--black); width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(245,184,0,0.22); }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+    border-radius: 20px; font-size: 0.8rem; font-weight: 800; margin-top: 10px;
+  }
+  .status-public { background: var(--yellow-soft); color: #713f12; border: 1px solid var(--yellow); }
+  .status-unlocked { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+
+  /* Tabs - 5 Pestañas Separadas */
+  .tabs { display: grid; grid-template-columns: repeat(5, minmax(135px, 1fr)); gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
+  .tab-btn {
+    padding: 11px 10px; border: 1.5px solid var(--border); border-radius: 10px;
+    background: #ffffff; color: var(--black); font-weight: 800; font-size: 0.82rem;
+    cursor: pointer; transition: all 0.2s; text-align: center; white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--black); color: var(--yellow); border-color: var(--black);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card); border-radius: 12px; padding: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    margin: 0 0 12px 0; font-size: 1.02rem; color: var(--black);
+    border-bottom: 3px solid var(--yellow); padding-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* Checkboxes row */
+  .check-row { display: flex; gap: 16px; flex-wrap: wrap; margin: 10px 0; }
+  .check-item { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+  .check-item input { width: 18px; height: 18px; accent-color: var(--black); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 620px; }
+  th { background: var(--black); color: var(--yellow); padding: 9px 8px; text-align: left; font-size: 0.78rem; text-transform: uppercase; }
+  td { border: 1px solid var(--border); padding: 6px; vertical-align: middle; background: #ffffff; }
+  td input, td select { padding: 6px 8px; font-size: 0.85rem; border-radius: 6px; }
+
+  /* Buttons */
+  .btn {
+    padding: 10px 15px; border: none; border-radius: 8px; font-weight: 800;
+    font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center;
+    justify-content: center; gap: 6px; transition: 0.15s; text-decoration: none;
+  }
+  .btn-black { background: var(--black); color: var(--yellow); }
+  .btn-black:hover { background: var(--dark); }
+  .btn-yellow { background: var(--yellow); color: var(--black); border: 1.5px solid var(--black); }
+  .btn-yellow:hover { background: var(--yellow-hover); }
+  .btn-outline { background: #ffffff; border: 1.5px solid var(--black); color: var(--black); }
+  .btn-outline:hover { background: var(--yellow-soft); }
+  .btn-danger { background: var(--danger); color: white; padding: 5px 9px; font-size: 0.78rem; }
+  .actions-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+  /* Signature Pad Grid */
+  .sig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+  .sig-box { border: 1.5px dashed #71717a; border-radius: 8px; background: #fafafa; text-align: center; padding: 8px; }
+  .sig-box label { display: block; margin-bottom: 6px; }
+  canvas.sig-canvas { background: #ffffff; border: 1.5px solid var(--black); border-radius: 6px; touch-action: none; width: 100%; max-width: 320px; height: 105px; cursor: crosshair; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none;
+    align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal {
+    background: #ffffff; border-radius: 14px; max-width: 540px; width: 100%;
+    padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); max-height: 90vh; overflow-y: auto;
+    border-top: 6px solid var(--yellow);
+  }
+  .modal h3 { margin-top: 0; color: var(--black); }
+  .step-list { padding-left: 18px; line-height: 1.6; font-size: 0.92rem; }
+
+  /* Filter & History */
+  .filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .badge { padding: 3px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 800; display: inline-block; }
+  .badge-req { background: #fef08a; color: #111111; border: 1px solid #eab308; }
+  .badge-epp { background: #111111; color: #f5b800; }
+  .badge-eqp { background: #fed7aa; color: #7c2d12; }
+  .badge-arn { background: #e4e4e7; color: #111111; }
+
+  /* ZONA DE RENDERIZADO PDF / IMAGEN (FONDO BLANCO, AMARILLO Y NEGRO CORPORATIVO) */
+  #pdf-render-zone {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 750px;
+    background: #ffffff;
+    color: #111111;
+  }
+  .pdf-sheet {
+    width: 750px;
+    padding: 18px 22px;
+    background: #ffffff;
+    color: #111111;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5px;
+    border: 2px solid #111111;
+  }
+  .pdf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid #111111;
+    background: #ffffff;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+  .pdf-header-left { display: flex; align-items: center; gap: 10px; }
+  .pdf-header-left img { height: 48px; width: auto; object-fit: contain; }
+  .pdf-header-title {
+    background: #111111;
+    color: #f5b800;
+    padding: 6px 10px;
+    font-weight: 800;
+    font-size: 11.5px;
+    text-align: right;
+    border-left: 5px solid #f5b800;
+  }
+  .pdf-header-title span { display: block; color: #ffffff; font-size: 9.5px; font-weight: 600; margin-top: 2px; }
+  .pdf-meta { width: 100%; border-collapse: collapse; margin-bottom: 8px; background: #ffffff; }
+  .pdf-meta td { border: 1.2px solid #111111; padding: 4px 7px; font-size: 10px; background: #ffffff; color: #111111; }
+  .pdf-meta td.lbl-yellow { background: #fff9db; font-weight: 700; }
+  .pdf-table { width: 100%; border-collapse: collapse; margin-top: 4px; background: #ffffff; }
+  .pdf-table th {
+    background: #111111;
+    color: #f5b800;
+    border: 1.2px solid #111111;
+    padding: 5px 5px;
+    font-size: 9.5px;
+    text-transform: uppercase;
+  }
+  .pdf-table td {
+    border: 1px solid #111111;
+    padding: 4px 5px;
+    font-size: 9.5px;
+    background: #ffffff;
+    color: #111111;
+  }
+  .pdf-signs { width: 100%; border-collapse: collapse; margin-top: 12px; background: #ffffff; }
+  .pdf-signs td {
+    border: 1.2px solid #111111;
+    padding: 6px;
+    text-align: center;
+    vertical-align: bottom;
+    font-size: 9.5px;
+    background: #ffffff;
+    color: #111111;
+  }
+  .pdf-signs .sig-head {
+    background: #f5b800;
+    color: #111111;
+    font-weight: 800;
+    padding: 3px;
+    margin-bottom: 4px;
+    font-size: 9px;
+    text-transform: uppercase;
+  }
+
+  @media print {
+    body * { visibility: hidden !important; }
+    #pdf-render-zone, #pdf-render-zone * { visibility: visible !important; }
+    #pdf-render-zone { position: static !important; left: 0 !important; top: 0 !important; width: 100% !important; }
+    .pdf-sheet { width: 100% !important; border: 2px solid #111111 !important; }
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand-wrap">
+      <div class="brand-logo">
+        <img id="hdrLogo" src="" alt="DH&B Logo" />
+      </div>
+      <div class="brand">
+        <h1>GRUPO DH&B S.A.C.</h1>
+        <small>RUC 20609885824 • Requerimientos, EPP, Equipos y Arnés</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnInstall" class="btn-install" onclick="instalarApp()">📲 Instalar App</button>
+      <a href="https://drive.google.com/drive/folders/12bj5UpwXj7TgNn4Gw0XjA4osTXVihcgw?usp=drive_link" target="_blank" rel="noopener" class="btn-drive">
+        📁 Carpeta Drive
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- CONTROL DE PROYECTO, CARGO (PDR / SUPERVISOR), CAPATAZ Y ACCESO ÚNICO -->
+  <div class="session-bar">
+    <div class="session-grid">
+      <div class="form-group">
+        <label>1. Proyecto / Obra</label>
+        <select id="selProyecto" onchange="onProyectoChange()"></select>
+      </div>
+      <div class="form-group">
+        <label>Cliente</label>
+        <input type="text" id="txtCliente" readonly style="background:#f4f4f5; font-weight:700;" />
+      </div>
+      <div class="form-group">
+        <label>2. Responsable que Entrega / Solicita</label>
+        <select id="selResponsable"></select>
+      </div>
+      <div class="form-group">
+        <label>3. Cargo del Responsable</label>
+        <select id="selCargo">
+          <option value="PDR">PDR (Prevencionista de Riesgos)</option>
+          <option value="SUPERVISOR DE CAMPO">SUPERVISOR DE CAMPO</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>4. Capataz del Proyecto (Editable)</label>
+        <input type="text" id="txtCapataz" oninput="guardarCapatazProyecto()" placeholder="Escriba nombre del Capataz" />
+      </div>
+      <div class="form-group">
+        <label>5. Contraseña Única de Obra</label>
+        <div style="display:flex; gap:6px;">
+          <input type="password" id="txtPassword" placeholder="Clave de obra" onkeyup="if(event.key==='Enter') validarClave()" />
+          <button class="btn btn-black" onclick="validarClave()" style="white-space:nowrap;">🔓 Activar</button>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div id="sessionStatus" class="status-pill status-public">
+        🔒 Modo Consulta Pública — Ingrese contraseña única de obra para generar y descargar documentos
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="document.getElementById('modalClaves').style.display='flex'">
+          🔑 Ver Claves por Obra
+        </button>
+        <button class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="mostrarGuiaInstalacion()">
+          📱 Instalar en Android / iPhone
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN DE 5 PESTAÑAS SEPARADAS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-req', this)">📋 Requerimientos</button>
+    <button class="tab-btn" onclick="switchTab('tab-epp', this)">🦺 Entrega EPP</button>
+    <button class="tab-btn" onclick="switchTab('tab-eqp', this)">🛠️ Equipos y Herram.</button>
+    <button class="tab-btn" onclick="switchTab('tab-arn', this)">🪢 Entrega Arnés</button>
+    <button class="tab-btn" onclick="switchTab('tab-hist', this)">🗂️ Historial Guardado</button>
+  </div>
+
+  <!-- PESTAÑA 1: REQUERIMIENTO DE MATERIALES, EQUIPO U EPPS (PDF Y FOTO) -->
+  <div id="tab-req" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">
+        <span>1. REQUERIMIENTO DE MATERIALES, EQUIPO U EPPS</span>
+        <span style="font-size:0.78rem; color:var(--muted);">Descarga en PDF y Foto PNG</span>
+      </h2>
+
+      <div class="session-grid">
+        <div class="form-group">
+          <label>Fecha de Pedido</label>
+          <input type="date" id="reqFecha" />
+        </div>
+        <div class="form-group">
+          <label>Semana de Pedido</label>
+          <input type="text" id="reqSemana" placeholder="Ej. SEMANA 49" />
+        </div>
+        <div class="form-group">
+          <label>Aprobado Por</label>
+          <input type="text" id="reqAprobado" placeholder="Nombre de quien aprueba" />
+        </div>
+      </div>
+
+      <div class="check-row">
+        <label class="check-item"><input type="checkbox" id="chkMat" checked /> MATERIAL</label>
+        <label class="check-item"><input type="checkbox" id="chkEqp" /> EQUIPO</label>
+        <label class="check-item"><input type="checkbox" id="chkEpp" checked /> EPPS</label>
+      </div>
+
+      <div class="table-wrap">
+        <table id="tblReq">
+          <thead>
+            <tr>
+              <th style="width:45px;">N°</th>
+              <th>Descripción Material, Equipo o EPP</th>
+              <th style="width:120px;">Medida</th>
+              <th style="width:95px;">Cantidad</th>
+              <th>Observaciones / Talla / Personal</th>
+              <th style="width:55px;">Quitar</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyReq"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:12px;">
+        <div class="sig-box" style="max-width:360px;">
+          <label>Firma de Quien Solicita (PDR / Supervisor de Campo):</label>
+          <canvas id="sigCanvasReq" class="sig-canvas" width="320" height="105"></canvas><br/>
+          <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem; margin-top:4px;" onclick="limpiarFirma('sigCanvasReq')">🧹 Limpiar Firma</button>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button class="btn btn-outline" onclick="agregarFilaReq()">➕ Agregar Ítem</button>
+        <button class="btn btn-yellow" onclick="exportarDocumento('REQ', 'PDF')">📄 Descargar PDF Requerimiento</button>
+        <button class="btn btn-black" onclick="exportarDocumento('REQ', 'IMG')">🖼️ Descargar Foto (PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PESTAÑA 2: REGISTRO DE ENTREGA DE EPPS (SOLO PDF) -->
+  <div id="tab-epp" class="tab-panel hidden">
+    <div class="card">
+      <h2 class="card-title">
+        <span>2. REGISTRO DE ENTREGA DE EPPS POR TRABAJADOR</span>
+        <span style="font-size:0.78rem; color:var(--muted);">Formato Oficial DH&B • PDF</span>
+      </h2>
+
+      <div class="session-grid">
+        <div class="form-group">
+          <label>Trabajador (A quien se entrega)</label>
+          <input type="text" id="eppTrabajador" placeholder="Apellidos y Nombres" />
+        </div>
+        <div class="form-group">
+          <label>DNI</label>
+          <input type="text" id="eppDni" maxlength="12" placeholder="N° Documento" />
+        </div>
+        <div class="form-group">
+          <label>Categoría</label>
+          <select id="eppCategoria">
+            <option value="OPERARIO FIERRERO">OPERARIO FIERRERO</option>
+            <option value="OFICIAL FIERRERO">OFICIAL FIERRERO</option>
+            <option value="PEÓN / AYUDANTE">PEÓN / AYUDANTE</option>
+            <option value="CAPATAZ / MAESTRO">CAPATAZ / MAESTRO</option>
+            <option value="PDR / SUPERVISOR">PDR / SUPERVISOR</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Fecha de Entrega</label>
+          <input type="date" id="eppFecha" />
+        </div>
+      </div>
+
+      <p style="font-size:0.82rem; color:var(--muted); margin:10px 0 6px;">Seleccione los EPPs entregados hoy e indique talla/detalle:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45px;">N°</th>
+              <th style="width:65px;">Entregado</th>
+              <th>Equipo de Protección Personal (EPP)</th>
+              <th>Talla / Marca / Observación</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyEpp"></tbody>
+        </table>
+      </div>
+
+      <div class="sig-grid">
+        <div class="sig-box">
+          <label>Firma del Trabajador (Quien Recibe):</label>
+          <canvas id="sigCanvasEppTrab" class="sig-canvas" width="320" height="105"></canvas><br/>
+          <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem; margin-top:4px;" onclick="limpiarFirma('sigCanvasEppTrab')">🧹 Limpiar Firma</button>
+        </div>
+        <div class="sig-box">
+          <label>Firma Responsable (Quien Entrega - PDR / Sup.):</label>
+          <canvas id="sigCanvasEppResp" class="sig-canvas" width="320" height="105"></canvas><br/>
+          <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem; margin-top:4px;" onclick="limpiarFirma('sigCanvasEppResp')">🧹 Limpiar Firma</button>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button class="btn btn-yellow" onclick="exportarDocumento('EPP', 'PDF')">📄 Generar y Guardar PDF Entrega EPP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PESTAÑA 3: REGISTRO DE ENTREGA DE EQUIPOS Y HERRAMIENTAS (SOLO PDF) -->
+  <div id="tab-eqp" class="tab-panel hidden">
+    <div class="card">
+      <h2 class="card-title">
+        <span>3. REGISTRO DE ENTREGA DE EQUIPOS Y HERRAMIENTAS</span>
+        <span style="font-size:0.78rem; color:var(--muted);">Actividad: ACERO • PDF</span>
+      </h2>
+
+      <div class="session-grid">
+        <div class="form-group">
+          <label>Trabajador (A quien se entrega)</label>
+          <input type="text" id="eqpTrabajador" placeholder="Apellidos y Nombres" />
+        </div>
+        <div class="form-group">
+          <label>DNI</label>
+          <input type="text" id="eqpDni" maxlength="12" placeholder="N° Documento" />
+        </div>
+        <div class="form-group">
+          <label>Categoría</label>
+          <select id="eqpCategoria">
+            <option value="OPERARIO FIERRERO">OPERARIO FIERRERO</option>
+            <option value="OFICIAL FIERRERO">OFICIAL FIERRERO</option>
+            <option value="PEÓN / AYUDANTE">PEÓN / AYUDANTE</option>
+            <option value="CAPATAZ">CAPATAZ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45px;">Item</th>
+              <th>Equipo / Herramienta Entregada</th>
+              <th style="width:130px;">Fecha Recojo</th>
+              <th style="width:130px;">Fecha Entrega/Dev.</th>
+              <th>Observación / Serie / Estado</th>
+              <th style="width:55px;">Quitar</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyEqp"></tbody>
+        </table>
+      </div>
+
+      <div class="sig-grid">
+        <div class="sig-box">
+          <label>Firma del Trabajador (Quien Recibe):</label>
+          <canvas id="sigCanvasEqpTrab" class="sig-canvas" width="320" height="105"></canvas><br/>
+          <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem; margin-top:4px;" onclick="limpiarFirma('sigCanvasEqpTrab')">🧹 Limpiar Firma</button>
+        </div>
+        <div class="sig-box">
+          <label>Firma Responsable (Quien Entrega - PDR / Sup.):</label>
+          <canvas id="sigCanvasEqpResp" class="sig-canvas" width="320" height="105"></canvas><br/>
+          <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem; margin-top:4px;" onclick="limpiarFirma('sigCanvasEqpResp')">🧹 Limpiar Firma</button>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button class="btn btn-outline" onclick="agregarFilaEqp()">➕ Agregar Equipo / Herramienta</button>
+        <button class="btn btn-yellow" onclick="exportarDocumento('EQP', 'PDF')">📄 Generar y Guardar PDF Equipos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PESTAÑA 4: REGISTRO DE ENTREGA DE ARNÉS Y PROTECCIÓN CONTRA CAÍDAS (SOLO PDF) -->
+  <div id="tab-arn" class="tab-panel hidden">
+    <div class="card">
+      <h2 class="card-title">
+        <span>4. REGISTRO DE ENTREGA DE ARNÉS Y PROTECCIÓN CONTRA CAÍDAS</span>
+        <span style="font-size:0.78rem; color:var(--muted);">Actividad: ACERO • PDF</span>
+      </h2>
+
+      <div class="session-grid">
+        <div class="form-group">
+          <label>Trabajador (A quien se entrega)</label>
+          <input type="text" id="arnTrabajador" placeholder="Apellidos y Nombres" />
+        </div>
+        <div class="form-group">
+          <label>DNI</label>
+          <input type="text" id="arnDni" maxlength="12" placeholder="N° Documento" />
+        </div>
+        <div class="form-group">
+          <label>Categoría</label>
+          <select id="arnCategoria">
+            <option value="OPERARIO FIERRERO">OPERARIO FIERRERO</option>
+            <option value="OFICIAL FIERRERO">OFICIAL FIERRERO</option>
+            <option value="PEÓN / AYUDANTE">PEÓN / AYUDANTE</option>
+            <option value="CAPATAZ">CAPATAZ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45px;">Item</th>
+              <th>Arnés / Línea de Vida / Accesorio</th>
+              <th style="width:130px;">Fecha Recojo</th>
+              <th style="width:130px;">Fecha Entrega/Dev.</th>
+              <th>Código Arnés / Inspección / Obs.</th>
+              <th style="width:55px;">Quitar</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyArn"></tbody>
+        </table>
+      </div>
+
+      <div class="sig-grid">
+        <div class="sig-box">
+          <label>Firma del Trabajador (Quien Recibe):</label>
+          <canvas id="sigCanvasArnTrab" class="sig-canvas" width="320" height="105"></canvas><br/>
+          <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem; margin-top:4px;" onclick="limpiarFirma('sigCanvasArnTrab')">🧹 Limpiar Firma</button>
+        </div>
+        <div class="sig-box">
+          <label>Firma Responsable (Quien Entrega - PDR / Sup.):</label>
+          <canvas id="sigCanvasArnResp" class="sig-canvas" width="320" height="105"></canvas><br/>
+          <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem; margin-top:4px;" onclick="limpiarFirma('sigCanvasArnResp')">🧹 Limpiar Firma</button>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button class="btn btn-outline" onclick="agregarFilaArn()">➕ Agregar Arnés / Línea</button>
+        <button class="btn btn-yellow" onclick="exportarDocumento('ARN', 'PDF')">📄 Generar y Guardar PDF Arnés</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PESTAÑA 5: HISTORIAL GUARDADO Y FILTROS -->
+  <div id="tab-hist" class="tab-panel hidden">
+    <div class="card">
+      <h2 class="card-title">
+        <span>5. HISTORIAL DE DOCUMENTOS GUARDADOS (VISTA GENERAL)</span>
+        <a href="https://drive.google.com/drive/folders/12bj5UpwXj7TgNn4Gw0XjA4osTXVihcgw?usp=drive_link" target="_blank" rel="noopener" class="btn btn-yellow" style="padding:6px 12px; font-size:0.8rem;">📂 Abrir Carpeta Google Drive</a>
+      </h2>
+
+      <div class="filter-bar">
+        <div class="form-group">
+          <label>Filtrar por Proyecto</label>
+          <select id="fltProyecto" onchange="renderHistorial()">
+            <option value="">Todos los Proyectos</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Filtrar por Responsable</label>
+          <select id="fltResponsable" onchange="renderHistorial()">
+            <option value="">Todos los Responsables</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tipo de Formato</label>
+          <select id="fltTipo" onchange="renderHistorial()">
+            <option value="">Todos</option>
+            <option value="REQ">Requerimientos</option>
+            <option value="EPP">Entrega EPP</option>
+            <option value="EQP">Equipos y Herram.</option>
+            <option value="ARN">Entrega Arnés</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Formato</th>
+              <th>Proyecto / Obra</th>
+              <th>Entrega (PDR/Sup.) y Recibe</th>
+              <th>Archivo Guardado</th>
+              <th>Carpeta Drive</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyHist"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL DE CONFIRMACIÓN, VISTA PREVIA Y SUBIDA A DRIVE -->
+<div id="modalDrive" class="modal-backdrop">
+  <div class="modal" style="max-width:640px;">
+    <h3>✅ Documento Generado y Guardado</h3>
+    <p id="modalFileName" style="font-weight:800; color:var(--black); background:var(--yellow-soft); border:1px solid var(--yellow); padding:8px; border-radius:6px; word-break:break-all;"></p>
+    <div id="modalPreviewBox" style="max-height:260px; overflow:auto; border:1.5px solid #111111; border-radius:8px; padding:6px; background:#ffffff; margin-bottom:10px; text-align:center;"></div>
+    <p style="font-size:0.86rem; color:#27272a; margin:6px 0;">
+      El documento quedó guardado en <strong>Historial Guardado</strong> y descargado en tu dispositivo (en iPhone: app <strong>Archivos → Descargas</strong>; en Android: carpeta <strong>Descargas</strong>).
+    </p>
+    <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px; flex-wrap:wrap;">
+      <button id="btnReDescargar" class="btn btn-outline">⬇️ Volver a Descargar</button>
+      <button class="btn btn-black" onclick="imprimirFormatoActual()">🖨️ Imprimir / Guardar PDF iOS</button>
+      <a href="https://drive.google.com/drive/folders/12bj5UpwXj7TgNn4Gw0XjA4osTXVihcgw?usp=drive_link" target="_blank" rel="noopener" class="btn btn-yellow">
+        🚀 Subir a Drive
+      </a>
+      <button class="btn btn-outline" onclick="cerrarModal('modalDrive')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LISTADO DE CLAVES POR PROYECTO -->
+<div id="modalClaves" class="modal-backdrop">
+  <div class="modal">
+    <h3>🔑 Contraseñas Únicas por Proyecto</h3>
+    <p style="font-size:0.85rem; color:var(--muted);">Cada proyecto tiene su acceso único. La clave maestra de Supervisión General habilita todos los proyectos.</p>
+    <table style="min-width:100%; font-size:0.82rem;">
+      <thead>
+        <tr>
+          <th>Proyecto / Obra</th>
+          <th>Cliente</th>
+          <th>Contraseña Única</th>
+        </tr>
+      </thead>
+      <tbody id="tbodyClaves"></tbody>
+    </table>
+    <div style="text-align:right; margin-top:14px;">
+      <button class="btn btn-black" onclick="cerrarModal('modalClaves')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL GUÍA DE INSTALACIÓN UNIVERSAL (iOS + ANDROID) -->
+<div id="modalInstall" class="modal-backdrop">
+  <div class="modal">
+    <h3>📲 Instalar App en iPhone (iOS) y Android</h3>
+    <p style="font-size:0.88rem; color:#27272a;">
+      Para que la app se instale con el ícono oficial de <strong>DH&B</strong> en cualquier celular (iOS o Android), ábrela desde un enlace web (por ejemplo subiendo este HTML a GitHub Pages, Netlify o Google Sites):
+    </p>
+    <ul class="step-list">
+      <li><strong>En iPhone / iPad (Safari):</strong><br/>
+        1. Abre el enlace en <strong>Safari</strong>.<br/>
+        2. Toca el ícono <strong>Compartir (cuadro con flecha hacia arriba ↑)</strong> en la barra inferior.<br/>
+        3. Desliza hacia abajo y toca <strong>"Agregar a inicio"</strong> → <strong>"Agregar"</strong>.
+      </li>
+      <li style="margin-top:8px;"><strong>En Android (Google Chrome):</strong><br/>
+        1. Abre el enlace en <strong>Chrome</strong>.<br/>
+        2. Toca los <strong>3 puntos (⋮)</strong> arriba a la derecha.<br/>
+        3. Toca <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.
+      </li>
+    </ul>
+    <div style="text-align:right; margin-top:14px;">
+      <button class="btn btn-yellow" onclick="cerrarModal('modalInstall')">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<!-- ZONA OCULTA PARA RENDERIZADO DE PDF E IMAGEN -->
+<div id="pdf-render-zone"></div>
+
+<script>
+const LOGO_DHB_SRC = "data:image/png;base64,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";
+const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/12bj5UpwXj7TgNn4Gw0XjA4osTXVihcgw?usp=drive_link";
+
+// BASE DE DATOS DE PROYECTOS CON ACCESO ÚNICO POR PROYECTO
+const PROYECTOS = [
+  { obra: "PROYECTO VILLARAN", cliente: "V&V", responsables: ["Sixto Souza", "Ray Villacorta"], pass: "DHB-VIL2026" },
+  { obra: "PROYECTO GERMANIA", cliente: "V&V", responsables: ["Jhavar Cueva", "Eva Avelino"], pass: "DHB-GER2026" },
+  { obra: "PROYECTO BOSQO", cliente: "COSAPI INMOBILIARIA", responsables: ["Anabella Hinostroza", "Fernando Rodriguez"], pass: "DHB-BOS2026" },
+  { obra: "PROYECTO MIDGO", cliente: "COSAPI", responsables: ["Anabella Hinostroza", "Fernando Rodriguez"], pass: "DHB-MID2026" },
+  { obra: "PROYECTO LUUP", cliente: "CONSSOLIDA", responsables: ["Yulisa Peralta", "Christian Tapia"], pass: "DHB-LUU2026" },
+  { obra: "PROYECTO EIMI", cliente: "HV", responsables: ["Yeni Castro", "Fabrizio De La Cruz"], pass: "DHB-EIM2026" },
+  { obra: "PROYECTO THE WAVE", cliente: "TALE", responsables: ["Kevin Garamendi"], pass: "DHB-WAV2026" },
+  { obra: "PROYECTO SANTO TORIBIO", cliente: "TALE", responsables: ["Deivin Tuesta"], pass: "DHB-STO2026" },
+  { obra: "PROYECTO UNITY PARK", cliente: "IMAGINA", responsables: ["Jhosie Guerra", "Luis Silupu"], pass: "DHB-UPK2026" },
+  { obra: "SUPERVISIÓN GENERAL", cliente: "DHB CONSTRUCCIONES", responsables: ["Yulisa Peralta", "Christian Tapia"], pass: "DHB-ADMIN2026" }
+];
+
+const LISTA_EPPS_BASE = [
+  "ZAPATO DE SEGURIDAD", "PANTALÓN DE TRABAJO", "POLO MANGA LARGA", "CORTAVIENTO",
+  "CASCO DE SEGURIDAD", "BARBIQUEJO", "TAPONES AUDITIVOS", "LENTES DE SEGURIDAD",
+  "GUANTES DE SEGURIDAD", "HOMBRERAS", "RODILLERAS", "BLOQUEADOR SOLAR",
+  "ARNÉS DE SEGURIDAD", "LÍNEA DE POSICIONAMIENTO", "CARETA FACIAL / RESPIRADOR", "OTROS"
+];
+
+let sesionActiva = false;
+let deferredPrompt = null;
+
+// Inicializar PWA Universal (Android + iOS Apple Touch Icon + Service Worker offline)
+(function initUniversalPWA() {
+  document.getElementById('hdrLogo').src = LOGO_DHB_SRC;
+  document.getElementById('appleTouchIcon').href = LOGO_DHB_SRC;
+  document.getElementById('faviconIcon').href = LOGO_DHB_SRC;
+
+  const manifest = {
+    name: "GRUPO DH&B S.A.C. - Gestión de Campo",
+    short_name: "DH&B Campo",
+    start_url: "./",
+    scope: "./",
+    display: "standalone",
+    orientation: "portrait",
+    background_color: "#111111",
+    theme_color: "#111111",
+    icons: [
+      { src: LOGO_DHB_SRC, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+      { src: LOGO_DHB_SRC, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+    ]
+  };
+  const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = URL.createObjectURL(manifestBlob);
+  document.head.appendChild(link);
+
+  // Registrar Service Worker para soporte offline en Android e iOS
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    const swCode = `
+      const CACHE_NAME = 'dhb-campo-v3';
+      self.addEventListener('install', e => {
+        self.skipWaiting();
+        e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./'])));
+      });
+      self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+      self.addEventListener('fetch', e => {
+        e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+      });
+    `;
+    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('btnInstall').style.display = 'inline-block';
+  });
+})();
+
+function instalarApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+  } else {
+    mostrarGuiaInstalacion();
+  }
+}
+
+function mostrarGuiaInstalacion() {
+  document.getElementById('modalInstall').style.display = 'flex';
+}
+
+function cerrarModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+// Inicializar UI
+window.onload = () => {
+  const hoy = new Date().toISOString().split('T')[0];
+  document.getElementById('reqFecha').value = hoy;
+  document.getElementById('eppFecha').value = hoy;
+
+  const selProyecto = document.getElementById('selProyecto');
+  const fltProyecto = document.getElementById('fltProyecto');
+  const fltResponsable = document.getElementById('fltResponsable');
+  const tbodyClaves = document.getElementById('tbodyClaves');
+
+  const todosResp = new Set();
+  PROYECTOS.forEach((p, idx) => {
+    selProyecto.add(new Option(p.obra, idx));
+    fltProyecto.add(new Option(p.obra, p.obra));
+    p.responsables.forEach(r => todosResp.add(r));
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><strong>${p.obra}</strong></td><td>${p.cliente}</td><td><code>${p.pass}</code></td>`;
+    tbodyClaves.appendChild(tr);
+  });
+
+  Array.from(todosResp).sort().forEach(r => fltResponsable.add(new Option(r, r)));
+
+  onProyectoChange();
+  agregarFilaReq("Guantes de seguridad", "paquete", 2, "Uso diario");
+  agregarFilaReq("Tapones auditivos", "unidad", 20, "Uso diario");
+  renderTablaEpp();
+  agregarFilaEqp("Amoladora angular 4 1/2\"", hoy, "", "Verificar guarda de seguridad");
+  agregarFilaArn("Arnés de cuerpo entero 3 anillos + Línea de posicionamiento", hoy, "", "Inspeccionado OK");
+
+  ['sigCanvasReq', 'sigCanvasEppTrab', 'sigCanvasEppResp', 'sigCanvasEqpTrab', 'sigCanvasEqpResp', 'sigCanvasArnTrab', 'sigCanvasArnResp'].forEach(initCanvas);
+  renderHistorial();
+};
+
+function guardarCapatazProyecto() {
+  const idx = document.getElementById('selProyecto').value;
+  const proj = PROYECTOS[idx];
+  const val = document.getElementById('txtCapataz').value;
+  localStorage.setItem('capataz_' + proj.obra, val);
+}
+
+function onProyectoChange() {
+  const idx = document.getElementById('selProyecto').value;
+  const proj = PROYECTOS[idx];
+  document.getElementById('txtCliente').value = proj.cliente;
+
+  const savedCapataz = localStorage.getItem('capataz_' + proj.obra) || "";
+  document.getElementById('txtCapataz').value = savedCapataz;
+
+  const selResp = document.getElementById('selResponsable');
+  selResp.innerHTML = "";
+  proj.responsables.forEach(r => selResp.add(new Option(r, r)));
+
+  const savedAuth = sessionStorage.getItem('auth_' + proj.obra);
+  if (savedAuth === proj.pass) {
+    activarSesion(proj);
+  } else {
+    sesionActiva = false;
+    document.getElementById('txtPassword').value = "";
+    const st = document.getElementById('sessionStatus');
+    st.className = "status-pill status-public";
+    st.innerHTML = "🔒 Bloqueado para " + proj.obra + " — Ingrese contraseña única para generar documentos";
+  }
+}
+
+function validarClave() {
+  const idx = document.getElementById('selProyecto').value;
+  const proj = PROYECTOS[idx];
+  const passInput = document.getElementById('txtPassword').value.trim().toUpperCase();
+
+  if (passInput === proj.pass || passInput === "DHB-ADMIN2026") {
+    sessionStorage.setItem('auth_' + proj.obra, proj.pass);
+    activarSesion(proj);
+  } else {
+    alert("❌ Contraseña incorrecta para " + proj.obra + ". Verifique con SSOMA / Administración.");
+  }
+}
+
+function activarSesion(proj) {
+  sesionActiva = true;
+  const st = document.getElementById('sessionStatus');
+  st.className = "status-pill status-unlocked";
+  st.innerHTML = "✅ Acceso Autorizado: " + proj.obra + " (" + proj.cliente + ") — Listo para descargar y guardar";
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.remove('hidden');
+  btn.classList.add('active');
+  if (tabId === 'tab-hist') renderHistorial();
+}
+
+// Tabla Requerimientos
+function agregarFilaReq(desc = "", med = "unidad", cant = 1, obs = "") {
+  const tbody = document.getElementById('tbodyReq');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="row-num" style="text-align:center; font-weight:700;"></td>
+    <td><input type="text" class="req-desc" value="${desc}" placeholder="Ej. Cortaviento, Discos, Guantes..." /></td>
+    <td>
+      <select class="req-med">
+        <option value="unidad" ${med==='unidad'?'selected':''}>unidad</option>
+        <option value="paquete" ${med==='paquete'?'selected':''}>paquete</option>
+        <option value="pares" ${med==='pares'?'selected':''}>pares</option>
+        <option value="caja" ${med==='caja'?'selected':''}>caja</option>
+        <option value="servicio" ${med==='servicio'?'selected':''}>servicio</option>
+      </select>
+    </td>
+    <td><input type="number" class="req-cant" min="1" value="${cant}" /></td>
+    <td><input type="text" class="req-obs" value="${obs}" placeholder="Talla / Trabajador / Uso" /></td>
+    <td style="text-align:center;"><button class="btn btn-danger" onclick="eliminarFila(this, 'tbodyReq')">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+  renumerar('tbodyReq');
+}
+
+// Tabla EPP
+function renderTablaEpp() {
+  const tbody = document.getElementById('tbodyEpp');
+  tbody.innerHTML = "";
+  LISTA_EPPS_BASE.forEach((epp, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="text-align:center; font-weight:700;">${i + 1}</td>
+      <td style="text-align:center;"><input type="checkbox" class="epp-chk" style="width:18px; height:18px;" /></td>
+      <td style="font-weight:600;">${epp}</td>
+      <td><input type="text" class="epp-obs" placeholder="Ej. Talla L / N° 41 / Nuevo" /></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// Tabla Equipos
+function agregarFilaEqp(nombre = "", fRecojo = "", fEnt = "", obs = "") {
+  const hoy = new Date().toISOString().split('T')[0];
+  const tbody = document.getElementById('tbodyEqp');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="row-num" style="text-align:center; font-weight:700;"></td>
+    <td><input type="text" class="eqp-nom" value="${nombre}" placeholder="Ej. Amoladora, Tronzadora, Cizalla..." /></td>
+    <td><input type="date" class="eqp-rec" value="${fRecojo || hoy}" /></td>
+    <td><input type="date" class="eqp-ent" value="${fEnt}" /></td>
+    <td><input type="text" class="eqp-obs" value="${obs}" placeholder="Serie / Estado" /></td>
+    <td style="text-align:center;"><button class="btn btn-danger" onclick="eliminarFila(this, 'tbodyEqp')">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+  renumerar('tbodyEqp');
+}
+
+// Tabla Arnés
+function agregarFilaArn(nombre = "", fRecojo = "", fEnt = "", obs = "") {
+  const hoy = new Date().toISOString().split('T')[0];
+  const tbody = document.getElementById('tbodyArn');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="row-num" style="text-align:center; font-weight:700;"></td>
+    <td><input type="text" class="arn-nom" value="${nombre}" placeholder="Ej. Arnés 3 anillos, Línea de posicionamiento..." /></td>
+    <td><input type="date" class="arn-rec" value="${fRecojo || hoy}" /></td>
+    <td><input type="date" class="arn-ent" value="${fEnt}" /></td>
+    <td><input type="text" class="arn-obs" value="${obs}" placeholder="Código Arnés / Check" /></td>
+    <td style="text-align:center;"><button class="btn btn-danger" onclick="eliminarFila(this, 'tbodyArn')">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+  renumerar('tbodyArn');
+}
+
+function eliminarFila(btn, tbodyId) {
+  btn.closest('tr').remove();
+  renumerar(tbodyId);
+}
+
+function renumerar(tbodyId) {
+  document.querySelectorAll(`#${tbodyId} tr`).forEach((tr, i) => {
+    const cell = tr.querySelector('.row-num');
+    if (cell) cell.textContent = i + 1;
+  });
+}
+
+// Firma táctil y mouse
+function initCanvas(id) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.strokeStyle = "#111111";
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = "round";
+  let drawing = false;
+
+  const getPos = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (canvas.width / rect.width),
+      y: (clientY - rect.top) * (canvas.height / rect.height)
+    };
+  };
+
+  const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+  const move = (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+  const end = () => { drawing = false; };
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, { passive: false });
+  canvas.addEventListener('touchmove', move, { passive: false });
+  canvas.addEventListener('touchend', end);
+}
+
+function limpiarFirma(id) {
+  const c = document.getElementById(id);
+  c.getContext('2d').clearRect(0, 0, c.width, c.height);
+}
+
+// Exportación a PDF (y Foto PNG exclusivamente para Requerimientos)
+async function exportarDocumento(tipo, formato) {
+  if (!sesionActiva) {
+    alert("🔒 Primero selecciona tu Proyecto / Obra e ingresa la Contraseña Única arriba para habilitar la generación.");
+    document.getElementById('txtPassword').focus();
+    return;
+  }
+
+  // Validar regla: solo Requerimientos permite Foto (IMG), los demás solo PDF
+  if (tipo !== 'REQ' && formato === 'IMG') {
+    alert("Este formato solo se exporta en PDF.");
+    return;
+  }
+
+  const proj = PROYECTOS[document.getElementById('selProyecto').value];
+  const resp = document.getElementById('selResponsable').value;
+  const cargo = document.getElementById('selCargo').value;
+  const capataz = document.getElementById('txtCapataz').value.trim() || "No especificado";
+  const obraSlug = proj.obra.replace(/\s+/g, '_');
+  const fechaHoy = new Date().toISOString().split('T')[0];
+
+  let baseName = "";
+  let htmlDoc = "";
+  let recibeInfo = "";
+
+  if (tipo === 'REQ') {
+    const fecha = document.getElementById('reqFecha').value || fechaHoy;
+    const semana = document.getElementById('reqSemana').value || "S/N";
+    const aprobado = document.getElementById('reqAprobado').value || "Por aprobar";
+    const tipos = [];
+    if (document.getElementById('chkMat').checked) tipos.push("MATERIAL");
+    if (document.getElementById('chkEqp').checked) tipos.push("EQUIPO");
+    if (document.getElementById('chkEpp').checked) tipos.push("EPPS");
+
+    let rowsHtml = "";
+    document.querySelectorAll('#tbodyReq tr').forEach((tr, i) => {
+      const desc = tr.querySelector('.req-desc').value.trim();
+      if (!desc) return;
+      rowsHtml += `<tr>
+        <td style="text-align:center; font-weight:bold;">${i + 1}</td>
+        <td>${desc}</td>
+        <td style="text-align:center;">${tr.querySelector('.req-med').value}</td>
+        <td style="text-align:center; font-weight:bold;">${tr.querySelector('.req-cant').value}</td>
+        <td>${tr.querySelector('.req-obs').value}</td>
+      </tr>`;
+    });
+
+    if (!rowsHtml) { alert("Agrega al menos un ítem en el requerimiento."); return; }
+    const sigReq = document.getElementById('sigCanvasReq').toDataURL('image/png');
+    baseName = `REQ_${obraSlug}_${fecha}`;
+    recibeInfo = `Aprobación: ${aprobado}`;
+
+    htmlDoc = `
+      <div class="pdf-sheet">
+        <div class="pdf-header">
+          <div class="pdf-header-left">
+            <img src="${LOGO_DHB_SRC}" alt="DH&B" />
+            <div>
+              <strong style="font-size:13px; color:#111111;">GRUPO DH&B S.A.C.</strong><br/>
+              <span style="font-size:9.5px;">RUC: 20609885824 • ACTIVIDAD: ACERO</span>
+            </div>
+          </div>
+          <div class="pdf-header-title">
+            REQUERIMIENTO DE MATERIALES, EQUIPO U EPPS
+            <span>PEDIDO: ${semana} • FORMATO REV1</span>
+          </div>
+        </div>
+        <table class="pdf-meta">
+          <tr>
+            <td class="lbl-yellow" style="width:16%;">NOMBRE OBRA:</td>
+            <td style="width:34%;"><strong>${proj.obra}</strong></td>
+            <td class="lbl-yellow" style="width:16%;">CLIENTE:</td>
+            <td style="width:34%;"><strong>${proj.cliente}</strong></td>
+          </tr>
+          <tr>
+            <td class="lbl-yellow">FECHA PEDIDO:</td>
+            <td>${fecha}</td>
+            <td class="lbl-yellow">TIPO PEDIDO:</td>
+            <td><strong>${tipos.join(" / ") || "GENERAL"}</strong></td>
+          </tr>
+          <tr>
+            <td class="lbl-yellow">SOLICITANTE:</td>
+            <td><strong>${resp}</strong> (${cargo})</td>
+            <td class="lbl-yellow">CAPATAZ OBRA:</td>
+            <td><strong>${capataz}</strong></td>
+          </tr>
+        </table>
+        <table class="pdf-table">
+          <thead>
+            <tr>
+              <th style="width:35px;">N°</th>
+              <th>DESCRIPCIÓN MATERIAL, EQUIPO O EPP</th>
+              <th style="width:80px;">MEDIDA</th>
+              <th style="width:70px;">CANTIDAD</th>
+              <th>OBSERVACIONES</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <table class="pdf-signs">
+          <tr>
+            <td style="width:34%;">
+              <div class="sig-head">SOLICITADO POR (${cargo})</div>
+              <img src="${sigReq}" style="height:48px;" /><br/>
+              <strong>${resp}</strong><br/>Cargo: ${cargo}
+            </td>
+            <td style="width:33%;">
+              <div class="sig-head">CAPATAZ DE PROYECTO</div>
+              <div style="height:48px;"></div>
+              <strong>${capataz}</strong><br/>Capataz de Obra
+            </td>
+            <td style="width:33%;">
+              <div class="sig-head">APROBADO POR</div>
+              <div style="height:48px;"></div>
+              <strong>${aprobado}</strong><br/>Gerencia / Logística DH&B
+            </td>
+          </tr>
+        </table>
+      </div>`;
+  }
+
+  if (tipo === 'EPP') {
+    const trab = document.getElementById('eppTrabajador').value.trim();
+    const dni = document.getElementById('eppDni').value.trim();
+    const cat = document.getElementById('eppCategoria').value;
+    const fecha = document.getElementById('eppFecha').value || fechaHoy;
+    if (!trab || !dni) { alert("Completa el nombre y DNI del trabajador que recibe."); return; }
+
+    let rowsHtml = "";
+    document.querySelectorAll('#tbodyEpp tr').forEach((tr, i) => {
+      const checked = tr.querySelector('.epp-chk').checked;
+      const eppName = tr.children[2].textContent;
+      const obs = tr.querySelector('.epp-obs').value;
+      rowsHtml += `<tr>
+        <td style="text-align:center; font-weight:bold;">${i + 1}</td>
+        <td style="font-weight:600;">${eppName}</td>
+        <td style="text-align:center; font-weight:bold; background:${checked ? '#fff9db' : '#ffffff'};">${checked ? 'ENTREGADO (' + fecha + ')' : '—'}</td>
+        <td>${obs}</td>
+      </tr>`;
+    });
+
+    const sigTrab = document.getElementById('sigCanvasEppTrab').toDataURL('image/png');
+    const sigResp = document.getElementById('sigCanvasEppResp').toDataURL('image/png');
+    baseName = `EPP_${obraSlug}_${trab.replace(/\s+/g,'_')}_${fecha}`;
+    recibeInfo = `${trab} (DNI: ${dni})`;
+
+    htmlDoc = `
+      <div class="pdf-sheet">
+        <div class="pdf-header">
+          <div class="pdf-header-left">
+            <img src="${LOGO_DHB_SRC}" alt="DH&B" />
+            <div>
+              <strong style="font-size:13px; color:#111111;">GRUPO DH&B S.A.C.</strong><br/>
+              <span style="font-size:9.5px;">RUC: 20609885824 • ACTIVIDAD: ACERO</span>
+            </div>
+          </div>
+          <div class="pdf-header-title">
+            REGISTRO DE ENTREGA DE EPPS
+            <span>OBRA: ${proj.obra} (${proj.cliente})</span>
+          </div>
+        </div>
+        <table class="pdf-meta">
+          <tr>
+            <td class="lbl-yellow" style="width:18%;">TRABAJADOR:</td>
+            <td style="width:42%;"><strong>${trab}</strong></td>
+            <td class="lbl-yellow" style="width:14%;">DNI:</td>
+            <td style="width:26%;"><strong>${dni}</strong></td>
+          </tr>
+          <tr>
+            <td class="lbl-yellow">CATEGORÍA:</td>
+            <td>${cat}</td>
+            <td class="lbl-yellow">FECHA ENTREGA:</td>
+            <td><strong>${fecha}</strong></td>
+          </tr>
+          <tr>
+            <td class="lbl-yellow">ENTREGA EPP:</td>
+            <td><strong>${resp}</strong> (${cargo})</td>
+            <td class="lbl-yellow">CAPATAZ OBRA:</td>
+            <td><strong>${capataz}</strong></td>
+          </tr>
+        </table>
+        <table class="pdf-table">
+          <thead>
+            <tr>
+              <th style="width:35px;">N°</th>
+              <th>EQUIPO DE PROTECCIÓN PERSONAL (EPP)</th>
+              <th style="width:145px;">ESTADO / FECHA</th>
+              <th>TALLA / MARCA / OBSERVACIÓN</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <table class="pdf-signs">
+          <tr>
+            <td style="width:50%;">
+              <div class="sig-head">RECIBÍ CONFORME (TRABAJADOR)</div>
+              <img src="${sigTrab}" style="height:50px;" /><br/>
+              <strong>${trab}</strong><br/>DNI: ${dni} • Categoría: ${cat}
+            </td>
+            <td style="width:50%;">
+              <div class="sig-head">ENTREGADO POR (${cargo})</div>
+              <img src="${sigResp}" style="height:50px;" /><br/>
+              <strong>${resp}</strong><br/>Cargo: ${cargo} • Capataz: ${capataz}
+            </td>
+          </tr>
+        </table>
+      </div>`;
+  }
+
+  if (tipo === 'EQP') {
+    const trab = document.getElementById('eqpTrabajador').value.trim();
+    const dni = document.getElementById('eqpDni').value.trim();
+    const cat = document.getElementById('eqpCategoria').value;
+    if (!trab) { alert("Ingresa el nombre del trabajador que recibe."); return; }
+
+    let rowsHtml = "";
+    document.querySelectorAll('#tbodyEqp tr').forEach((tr, i) => {
+      const nom = tr.querySelector('.eqp-nom').value.trim();
+      if (!nom) return;
+      rowsHtml += `<tr>
+        <td style="text-align:center; font-weight:bold;">${i + 1}</td>
+        <td>${trab}</td>
+        <td style="text-align:center;">${dni}</td>
+        <td style="text-align:center;">${cat}</td>
+        <td style="font-weight:600;">${nom}</td>
+        <td style="text-align:center;">${tr.querySelector('.eqp-rec').value}</td>
+        <td style="text-align:center;">${tr.querySelector('.eqp-ent').value || 'Pendiente'}</td>
+        <td>${tr.querySelector('.eqp-obs').value}</td>
+      </tr>`;
+    });
+
+    if (!rowsHtml) { alert("Agrega al menos un equipo o herramienta."); return; }
+    const sigTrab = document.getElementById('sigCanvasEqpTrab').toDataURL('image/png');
+    const sigResp = document.getElementById('sigCanvasEqpResp').toDataURL('image/png');
+    baseName = `EQUIPOS_${obraSlug}_${trab.replace(/\s+/g,'_')}_${fechaHoy}`;
+    recibeInfo = `${trab} (DNI: ${dni || 'S/N'})`;
+
+    htmlDoc = `
+      <div class="pdf-sheet">
+        <div class="pdf-header">
+          <div class="pdf-header-left">
+            <img src="${LOGO_DHB_SRC}" alt="DH&B" />
+            <div>
+              <strong style="font-size:13px; color:#111111;">GRUPO DH&B S.A.C.</strong><br/>
+              <span style="font-size:9.5px;">RUC: 20609885824 • ACTIVIDAD: ACERO</span>
+            </div>
+          </div>
+          <div class="pdf-header-title">
+            REGISTRO DE ENTREGA DE EQUIPOS Y HERRAMIENTAS
+            <span>PROYECTO: ${proj.obra} (${proj.cliente})</span>
+          </div>
+        </div>
+        <table class="pdf-meta">
+          <tr>
+            <td class="lbl-yellow" style="width:18%;">ENTREGA:</td>
+            <td style="width:32%;"><strong>${resp}</strong> (${cargo})</td>
+            <td class="lbl-yellow" style="width:18%;">CAPATAZ OBRA:</td>
+            <td style="width:32%;"><strong>${capataz}</strong></td>
+          </tr>
+          <tr>
+            <td class="lbl-yellow">RECIBE:</td>
+            <td><strong>${trab}</strong> (DNI: ${dni || '—'})</td>
+            <td class="lbl-yellow">CATEGORÍA:</td>
+            <td>${cat}</td>
+          </tr>
+        </table>
+        <table class="pdf-table">
+          <thead>
+            <tr>
+              <th style="width:32px;">ITEM</th>
+              <th>TRABAJADOR</th>
+              <th style="width:65px;">DNI</th>
+              <th style="width:85px;">CATEGORÍA</th>
+              <th>EQUIPO / HERRAMIENTAS</th>
+              <th style="width:72px;">F. RECOJO</th>
+              <th style="width:72px;">F. ENTREGA</th>
+              <th>OBSERVACIÓN</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <table class="pdf-signs">
+          <tr>
+            <td style="width:50%;">
+              <div class="sig-head">RECIBÍ CONFORME (TRABAJADOR)</div>
+              <img src="${sigTrab}" style="height:52px;" /><br/>
+              <strong>${trab}</strong><br/>DNI: ${dni || '—'} • ${cat}
+            </td>
+            <td style="width:50%;">
+              <div class="sig-head">ENTREGADO POR (${cargo})</div>
+              <img src="${sigResp}" style="height:52px;" /><br/>
+              <strong>${resp}</strong><br/>Cargo: ${cargo} • Capataz: ${capataz}
+            </td>
+          </tr>
+        </table>
+      </div>`;
+  }
+
+  if (tipo === 'ARN') {
+    const trab = document.getElementById('arnTrabajador').value.trim();
+    const dni = document.getElementById('arnDni').value.trim();
+    const cat = document.getElementById('arnCategoria').value;
+    if (!trab) { alert("Ingresa el nombre del trabajador que recibe."); return; }
+
+    let rowsHtml = "";
+    document.querySelectorAll('#tbodyArn tr').forEach((tr, i) => {
+      const nom = tr.querySelector('.arn-nom').value.trim();
+      if (!nom) return;
+      rowsHtml += `<tr>
+        <td style="text-align:center; font-weight:bold;">${i + 1}</td>
+        <td>${trab}</td>
+        <td style="text-align:center;">${dni}</td>
+        <td style="text-align:center;">${cat}</td>
+        <td style="font-weight:600;">${nom}</td>
+        <td style="text-align:center;">${tr.querySelector('.arn-rec').value}</td>
+        <td style="text-align:center;">${tr.querySelector('.arn-ent').value || 'Pendiente'}</td>
+        <td>${tr.querySelector('.arn-obs').value}</td>
+      </tr>`;
+    });
+
+    if (!rowsHtml) { alert("Agrega al menos un arnés o línea de vida."); return; }
+    const sigTrab = document.getElementById('sigCanvasArnTrab').toDataURL('image/png');
+    const sigResp = document.getElementById('sigCanvasArnResp').toDataURL('image/png');
+    baseName = `ARNES_${obraSlug}_${trab.replace(/\s+/g,'_')}_${fechaHoy}`;
+    recibeInfo = `${trab} (DNI: ${dni || 'S/N'})`;
+
+    htmlDoc = `
+      <div class="pdf-sheet">
+        <div class="pdf-header">
+          <div class="pdf-header-left">
+            <img src="${LOGO_DHB_SRC}" alt="DH&B" />
+            <div>
+              <strong style="font-size:13px; color:#111111;">GRUPO DH&B S.A.C.</strong><br/>
+              <span style="font-size:9.5px;">RUC: 20609885824 • ACTIVIDAD: ACERO</span>
+            </div>
+          </div>
+          <div class="pdf-header-title">
+            REGISTRO DE ENTREGA DE ARNÉS Y PROTECCIÓN CONTRA CAÍDAS
+            <span>PROYECTO: ${proj.obra} (${proj.cliente})</span>
+          </div>
+        </div>
+        <table class="pdf-meta">
+          <tr>
+            <td class="lbl-yellow" style="width:18%;">ENTREGA:</td>
+            <td style="width:32%;"><strong>${resp}</strong> (${cargo})</td>
+            <td class="lbl-yellow" style="width:18%;">CAPATAZ OBRA:</td>
+            <td style="width:32%;"><strong>${capataz}</strong></td>
+          </tr>
+          <tr>
+            <td class="lbl-yellow">RECIBE:</td>
+            <td><strong>${trab}</strong> (DNI: ${dni || '—'})</td>
+            <td class="lbl-yellow">CATEGORÍA:</td>
+            <td>${cat}</td>
+          </tr>
+        </table>
+        <table class="pdf-table">
+          <thead>
+            <tr>
+              <th style="width:32px;">ITEM</th>
+              <th>TRABAJADOR</th>
+              <th style="width:65px;">DNI</th>
+              <th style="width:85px;">CATEGORÍA</th>
+              <th>ARNÉS / EQUIPO CONTRA CAÍDAS</th>
+              <th style="width:72px;">F. RECOJO</th>
+              <th style="width:72px;">F. ENTREGA</th>
+              <th>OBSERVACIÓN</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <table class="pdf-signs">
+          <tr>
+            <td style="width:50%;">
+              <div class="sig-head">RECIBÍ CONFORME (TRABAJADOR)</div>
+              <img src="${sigTrab}" style="height:52px;" /><br/>
+              <strong>${trab}</strong><br/>DNI: ${dni || '—'} • ${cat}
+            </td>
+            <td style="width:50%;">
+              <div class="sig-head">ENTREGADO POR (${cargo})</div>
+              <img src="${sigResp}" style="height:52px;" /><br/>
+              <strong>${resp}</strong><br/>Cargo: ${cargo} • Capataz: ${capataz}
+            </td>
+          </tr>
+        </table>
+      </div>`;
+  }
+
+  const zone = document.getElementById('pdf-render-zone');
+  zone.innerHTML = htmlDoc;
+  const targetEl = zone.firstElementChild;
+  let finalFileName = "";
+  let downloadUrl = "";
+
+  try {
+    if (formato === 'IMG') {
+      finalFileName = baseName + ".png";
+      if (typeof html2canvas !== 'undefined') {
+        const canvas = await html2canvas(targetEl, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+        downloadUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = finalFileName;
+        link.href = downloadUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        document.getElementById('modalPreviewBox').innerHTML = `<img src="${downloadUrl}" style="max-width:100%; height:auto; border:1px solid #ccc;" alt="Vista previa" />`;
+      } else {
+        throw new Error("Sin conexión a librería de imagen");
+      }
+    } else {
+      finalFileName = baseName + ".pdf";
+      if (typeof html2pdf !== 'undefined') {
+        const opt = {
+          margin: [5, 5, 5, 5],
+          filename: finalFileName,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, backgroundColor: "#ffffff", useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        };
+        const worker = html2pdf().set(opt).from(targetEl);
+        const pdfBlob = await worker.outputPdf('blob');
+        downloadUrl = URL.createObjectURL(pdfBlob);
+        const link = document.createElement('a');
+        link.href = downloadUrl;
+        link.download = finalFileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        document.getElementById('modalPreviewBox').innerHTML = `<div style="transform:scale(0.68); transform-origin:top left; width:750px; height:320px; pointer-events:none;">${htmlDoc}</div>`;
+      } else {
+        document.getElementById('modalPreviewBox').innerHTML = `<div style="transform:scale(0.68); transform-origin:top left; width:750px; height:320px;">${htmlDoc}</div>`;
+        window.print();
+      }
+    }
+  } catch (err) {
+    document.getElementById('modalPreviewBox').innerHTML = `<div style="transform:scale(0.68); transform-origin:top left; width:750px; height:320px;">${htmlDoc}</div>`;
+    if (formato === 'PDF') window.print();
+  }
+
+  const btnRe = document.getElementById('btnReDescargar');
+  btnRe.onclick = () => {
+    if (downloadUrl) {
+      const a = document.createElement('a');
+      a.href = downloadUrl;
+      a.download = finalFileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } else {
+      window.print();
+    }
+  };
+
+  // Guardar registro en Historial Persistente (con HTML completo para reabrir cuando se necesite)
+  const hist = JSON.parse(localStorage.getItem('dhb_hist_v3') || '[]');
+  hist.unshift({
+    id: Date.now(),
+    fecha: fechaHoy,
+    tipo: tipo,
+    formato: formato,
+    obra: proj.obra,
+    cliente: proj.cliente,
+    responsable: resp,
+    cargo: cargo,
+    capataz: capataz,
+    recibe: recibeInfo,
+    archivo: finalFileName,
+    htmlSaved: htmlDoc
+  });
+  localStorage.setItem('dhb_hist_v3', JSON.stringify(hist.slice(0, 80)));
+
+  document.getElementById('modalFileName').textContent = (formato === 'IMG' ? "🖼️ " : "📄 ") + finalFileName;
+  document.getElementById('modalDrive').style.display = 'flex';
+}
+
+function imprimirFormatoActual() {
+  window.print();
+}
+
+function verDocumentoGuardado(id) {
+  const hist = JSON.parse(localStorage.getItem('dhb_hist_v3') || '[]');
+  const item = hist.find(x => x.id === id);
+  if (!item || !item.htmlSaved) {
+    alert("Este registro antiguo no tiene vista previa guardada.");
+    return;
+  }
+  const zone = document.getElementById('pdf-render-zone');
+  zone.innerHTML = item.htmlSaved;
+  document.getElementById('modalFileName').textContent = "📄 " + item.archivo;
+  document.getElementById('modalPreviewBox').innerHTML = `<div style="transform:scale(0.68); transform-origin:top left; width:750px; height:320px; pointer-events:none;">${item.htmlSaved}</div>`;
+  document.getElementById('btnReDescargar').onclick = async () => {
+    if (typeof html2pdf !== 'undefined') {
+      await html2pdf().set({
+        margin: [5, 5, 5, 5],
+        filename: item.archivo.replace('.png', '.pdf'),
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, backgroundColor: "#ffffff" },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(zone.firstElementChild).save();
+    } else {
+      window.print();
+    }
+  };
+  document.getElementById('modalDrive').style.display = 'flex';
+}
+
+function renderHistorial() {
+  const hist = JSON.parse(localStorage.getItem('dhb_hist_v3') || '[]');
+  const fProj = document.getElementById('fltProyecto').value;
+  const fResp = document.getElementById('fltResponsable').value;
+  const fTipo = document.getElementById('fltTipo').value;
+
+  const filtrados = hist.filter(item =>
+    (!fProj || item.obra === fProj) &&
+    (!fResp || item.responsable === fResp) &&
+    (!fTipo || item.tipo === fTipo)
+  );
+
+  const tbody = document.getElementById('tbodyHist');
+  if (filtrados.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:18px;">No hay documentos guardados con los filtros seleccionados.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtrados.map(item => {
+    const mapBadge = {
+      'REQ': ['badge-req', 'Requerimiento'],
+      'EPP': ['badge-epp', 'Entrega EPP'],
+      'EQP': ['badge-eqp', 'Equipos/Herram.'],
+      'ARN': ['badge-arn', 'Entrega Arnés']
+    };
+    const [badgeClass, tipoLabel] = mapBadge[item.tipo] || ['badge-req', item.tipo];
+    return `
+      <tr>
+        <td>${item.fecha}</td>
+        <td><span class="badge ${badgeClass}">${tipoLabel} (${item.formato || 'PDF'})</span></td>
+        <td><strong>${item.obra}</strong><br/><small>${item.cliente}</small></td>
+        <td>
+          <strong>Entrega:</strong> ${item.responsable} (${item.cargo || 'PDR'})<br/>
+          <small><strong>Recibe:</strong> ${item.recibe || '—'} | <strong>Capataz:</strong> ${item.capataz || '—'}</small>
+        </td>
+        <td style="font-size:0.8rem; font-weight:600;">${item.archivo}</td>
+        <td style="display:flex; gap:5px; flex-wrap:wrap;">
+          ${item.id ? `<button class="btn btn-black" style="padding:5px 8px; font-size:0.74rem;" onclick="verDocumentoGuardado(${item.id})">👁️ Ver / PDF</button>` : ''}
+          <a href="${DRIVE_FOLDER_URL}" target="_blank" rel="noopener" class="btn btn-yellow" style="padding:5px 8px; font-size:0.74rem;">
+            📁 Drive
+          </a>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+</script>
+</body>
+</html>
